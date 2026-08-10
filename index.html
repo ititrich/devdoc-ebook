@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="개발직군에 특화된 자소서·포트폴리오 작성 노하우 전자책. 현직 개발자·채용담당자 관점으로 서류 합격률을 높이는 실전 가이드.">
+<meta name="theme-color" content="#0b1120">
+<meta property="og:title" content="개발자를 위한 자소서·포트폴리오 합격 전자책">
+<meta property="og:description" content="이력서·자소서·포트폴리오, 개발직군 서류 통과를 위한 실전 노하우 한 권.">
+<meta property="og:type" content="website">
+<title>개발자 자소서·포트폴리오 합격 전자책</title>
+<style>
+  :root{
+    --bg:#0b1120;
+    --bg-soft:#111a2e;
+    --card:#141f38;
+    --card-2:#18243f;
+    --line:rgba(255,255,255,.08);
+    --text:#e8edf7;
+    --muted:#9aa7c2;
+    --brand:#5b8cff;
+    --brand-2:#7c5bff;
+    --accent:#37e0b0;
+    --warn:#ffcf5c;
+    --radius:18px;
+    --maxw:1080px;
+    --shadow:0 20px 50px -20px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    letter-spacing:-.01em;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .section{padding:72px 0}
+  .eyebrow{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;
+    color:var(--accent);background:rgba(55,224,176,.1);
+    padding:6px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  h1,h2,h3{line-height:1.25;letter-spacing:-.02em;font-weight:800}
+  .sec-title{font-size:clamp(24px,5vw,36px);margin-bottom:14px}
+  .sec-sub{color:var(--muted);font-size:clamp(15px,3.5vw,17px);max-width:640px}
+  .center{text-align:center}
+  .center .sec-sub{margin-left:auto;margin-right:auto}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,17,32,.72);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+  .logo .mark{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    display:grid;place-items:center;font-size:16px;
+  }
+  .nav-cta{
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;font-weight:700;font-size:14px;
+    padding:9px 16px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* ===== Hero ===== */
+  .hero{position:relative;padding:64px 0 40px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(600px 300px at 80% -10%,rgba(124,91,255,.25),transparent 60%),
+      radial-gradient(500px 300px at 0% 10%,rgba(91,140,255,.22),transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(30px,6.4vw,52px);margin-bottom:18px}
+  .hero h1 .hl{
+    background:linear-gradient(120deg,var(--brand),var(--accent));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{color:var(--muted);font-size:clamp(16px,3.6vw,19px);margin-bottom:26px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .badge{
+    font-size:13px;color:var(--text);background:var(--card);
+    border:1px solid var(--line);padding:7px 12px;border-radius:999px;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:800;font-size:16px;padding:15px 26px;border-radius:14px;
+    cursor:pointer;border:none;transition:transform .15s ease,box-shadow .15s ease;
+    width:auto;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+    box-shadow:0 12px 30px -10px rgba(91,140,255,.7);
+  }
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .microcopy{font-size:13px;color:var(--muted);margin-top:12px}
+
+  /* Hero book mockup */
+  .book{
+    position:relative;aspect-ratio:3/4;border-radius:16px;
+    background:
+      linear-gradient(145deg,#1b2a4d,#0e1730);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;
+    transform:rotate(-3deg);
+    max-width:340px;margin:0 auto;
+  }
+  .book::after{
+    content:"";position:absolute;left:14px;top:0;bottom:0;width:8px;border-radius:8px 0 0 8px;
+    background:linear-gradient(180deg,var(--brand),var(--brand-2));opacity:.9;
+  }
+  .book .kicker{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+  .book .btitle{font-size:26px;font-weight:800;margin-top:8px;line-height:1.3}
+  .book .bfoot{font-size:13px;color:var(--muted)}
+  .book .code{
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    font-size:12px;color:#8fb3ff;background:rgba(0,0,0,.25);
+    border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.7;
+  }
+  .code .cm{color:#6b7ba3}
+  .code .st{color:var(--accent)}
+
+  /* ===== Trust bar ===== */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-soft)}
+  .trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:26px 20px}
+  .stat{text-align:center}
+  .stat .num{font-size:clamp(22px,5vw,30px);font-weight:800;color:var(--text)}
+  .stat .lbl{font-size:13px;color:var(--muted);margin-top:2px}
+
+  /* ===== Pain points ===== */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;transition:transform .15s ease,border-color .15s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(91,140,255,.5)}
+  .card .ico{font-size:26px;margin-bottom:12px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* ===== Curriculum ===== */
+  .toc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
+  .toc-item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .toc-item .no{
+    flex:none;width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,rgba(91,140,255,.25),rgba(124,91,255,.25));
+    color:var(--brand);font-weight:800;display:grid;place-items:center;font-size:15px;
+    border:1px solid var(--line);
+  }
+  .toc-item h4{font-size:16px;margin-bottom:6px}
+  .toc-item p{color:var(--muted);font-size:14px}
+
+  /* ===== Sample / bullets ===== */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:24px}
+  .ul-check{list-style:none;display:grid;gap:14px;margin-top:20px}
+  .ul-check li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+  .ul-check li::before{
+    content:"✓";flex:none;width:24px;height:24px;border-radius:7px;
+    background:rgba(55,224,176,.15);color:var(--accent);font-weight:800;
+    display:grid;place-items:center;font-size:14px;margin-top:2px;
+  }
+  .panel{
+    background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .panel .before,.panel .after{padding:16px;border-radius:12px;font-size:14px}
+  .panel .before{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.25);margin-bottom:12px}
+  .panel .after{background:rgba(55,224,176,.08);border:1px solid rgba(55,224,176,.28)}
+  .panel .tag{display:inline-block;font-size:12px;font-weight:700;margin-bottom:8px}
+  .panel .before .tag{color:#ff9b9b}
+  .panel .after .tag{color:var(--accent)}
+
+  /* ===== Bonus ===== */
+  .bonus{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .bonus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .bonus-item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;
+  }
+  .bonus-item .ico{font-size:24px;margin-bottom:10px}
+  .bonus-item h4{font-size:15px;margin-bottom:6px}
+  .bonus-item p{font-size:13px;color:var(--muted)}
+
+  /* ===== Author ===== */
+  .author{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-top:24px}
+  .avatar{
+    width:88px;height:88px;border-radius:20px;flex:none;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    display:grid;place-items:center;font-size:34px;
+  }
+  .author h3{font-size:20px;margin-bottom:4px}
+  .author .role{color:var(--brand);font-size:14px;font-weight:700;margin-bottom:10px}
+  .author p{color:var(--muted);font-size:15px}
+
+  /* ===== Testimonials ===== */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  .quote{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .quote .stars{color:var(--warn);font-size:15px;margin-bottom:10px;letter-spacing:2px}
+  .quote p{font-size:15px}
+  .quote .who{margin-top:14px;font-size:13px;color:var(--muted)}
+
+  /* ===== Pricing ===== */
+  .price{background:var(--bg-soft);border-top:1px solid var(--line)}
+  .price-card{
+    max-width:520px;margin:36px auto 0;background:var(--card);
+    border:1px solid rgba(91,140,255,.4);border-radius:24px;padding:36px 30px;text-align:center;
+    box-shadow:0 30px 70px -30px rgba(91,140,255,.6);position:relative;overflow:hidden;
+  }
+  .price-card::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:radial-gradient(400px 200px at 50% -10%,rgba(124,91,255,.25),transparent 70%);
+  }
+  .price-card>*{position:relative;z-index:1}
+  .price-tag{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:14px 0}
+  .price-tag .old{color:var(--muted);text-decoration:line-through;font-size:20px}
+  .price-tag .now{font-size:46px;font-weight:800}
+  .price-tag .won{font-size:22px;font-weight:800;align-self:flex-end;margin-bottom:6px}
+  .save{display:inline-block;background:rgba(55,224,176,.15);color:var(--accent);
+    font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:8px}
+  .price-list{list-style:none;text-align:left;display:grid;gap:10px;margin:24px 0;font-size:15px}
+  .price-list li{display:flex;gap:10px}
+  .price-list li::before{content:"✓";color:var(--accent);font-weight:800}
+  .price-card .btn{width:100%;font-size:17px}
+  .guarantee{font-size:13px;color:var(--muted);margin-top:14px}
+
+  /* ===== FAQ ===== */
+  .faq{max-width:760px;margin:36px auto 0;display:grid;gap:12px}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px;
+  }
+  details summary{
+    cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:16px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary .plus{color:var(--brand);font-size:22px;transition:transform .2s ease;flex:none}
+  details[open] summary .plus{transform:rotate(45deg)}
+  details p{color:var(--muted);font-size:15px;padding:0 0 18px;margin:0}
+
+  /* ===== Final CTA ===== */
+  .final{
+    background:linear-gradient(135deg,rgba(91,140,255,.15),rgba(124,91,255,.15));
+    border:1px solid var(--line);border-radius:24px;padding:48px 28px;text-align:center;margin:0 20px;
+  }
+  .final h2{font-size:clamp(24px,5vw,34px);margin-bottom:14px}
+  .final p{color:var(--muted);margin-bottom:26px;font-size:17px}
+
+  /* ===== Footer ===== */
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:13px}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+
+  /* ===== Sticky mobile CTA ===== */
+  .mobile-bar{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:rgba(11,17,32,.92);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    align-items:center;justify-content:space-between;gap:12px;
+  }
+  .mobile-bar .p{font-weight:800;font-size:17px}
+  .mobile-bar .p small{color:var(--muted);font-weight:500;font-size:12px;text-decoration:line-through;margin-right:6px}
+  .mobile-bar .btn{padding:13px 22px;font-size:15px}
+
+  /* ===== Responsive ===== */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .book{transform:none;margin-top:8px}
+    .hero .book-wrap{order:-1}
+    .cards,.quotes,.bonus-grid{grid-template-columns:1fr 1fr}
+    .toc,.split{grid-template-columns:1fr}
+    .split .panel{order:-1}
+  }
+  @media (max-width:600px){
+    .section{padding:52px 0}
+    .hero{padding:36px 0 24px}
+    .trust .wrap{grid-template-columns:1fr;gap:20px;padding:22px 20px}
+    .stat{display:flex;align-items:baseline;justify-content:center;gap:10px}
+    .cards,.quotes,.bonus-grid{grid-template-columns:1fr}
+    .nav-cta{display:none}
+    .cta-row .btn{width:100%}
+    .author{grid-template-columns:1fr;text-align:center}
+    .avatar{margin:0 auto}
+    body{padding-bottom:76px}
+    .mobile-bar{display:flex}
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="mark">&lt;/&gt;</span>
+      <span>DevDoc 합격노트</span>
+    </a>
+    <a class="nav-cta" href="#price">지금 구매하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">개발직군 특화 · 이력서 / 자소서 / 포트폴리오</span>
+      <h1>서류에서 자꾸 떨어지는 개발자를 위한 <span class="hl">합격 문서 공식</span></h1>
+      <p class="lead">"코드는 자신 있는데 자소서만 쓰면 막막하다"는 분들을 위한 실전 가이드. 채용담당자가 실제로 보는 포인트를 기준으로, 프로젝트 경험을 '합격하는 문장'으로 바꾸는 방법을 담았습니다.</p>
+      <div class="badges">
+        <span class="badge">📄 자소서 문항별 템플릿</span>
+        <span class="badge">💼 GitHub·포트폴리오 정리법</span>
+        <span class="badge">🧩 신입·주니어 맞춤</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#price">전자책 받아보기 →</a>
+        <a class="btn btn-ghost" href="#curriculum">목차 먼저 보기</a>
+      </div>
+      <p class="microcopy">⚡ 구매 즉시 PDF 다운로드 · 평생 소장 · 무료 업데이트 제공</p>
+    </div>
+    <div class="book-wrap">
+      <div class="book">
+        <div>
+          <div class="kicker">DEVELOPER CAREER GUIDE</div>
+          <div class="btitle">개발자 자소서·<br>포트폴리오 합격 공식</div>
+        </div>
+        <div class="code">
+<span class="cm">// before → after</span><br>
+resume.<span class="st">rewrite</span>()<br>
+portfolio.<span class="st">polish</span>()<br>
+<span class="cm">// result:</span> <span class="st">"서류 합격"</span>
+        </div>
+        <div class="bfoot">PDF · 150+ 페이지 · 실전 예시 수록</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust bar -->
+<section class="trust">
+  <div class="wrap">
+    <div class="stat"><span class="num">150+</span><span class="lbl">페이지 실전 콘텐츠</span></div>
+    <div class="stat"><span class="num">30+</span><span class="lbl">자소서·경험 예시 문장</span></div>
+    <div class="stat"><span class="num">7</span><span class="lbl">챕터 단계별 커리큘럼</span></div>
+  </div>
+</section>
+
+<!-- Pain points -->
+<section class="section">
+  <div class="wrap center">
+    <span class="eyebrow">이런 고민, 있으셨죠?</span>
+    <h2 class="sec-title">개발자라서 더 어려운 서류의 벽</h2>
+    <p class="sec-sub">기술은 늘고 있는데, 그걸 글로 설명하는 건 완전히 다른 스킬입니다.</p>
+  </div>
+  <div class="wrap">
+    <div class="cards">
+      <div class="card">
+        <div class="ico">😵‍💫</div>
+        <h3>"성장했다"만 반복하는 자소서</h3>
+        <p>구체적인 수치와 문제 해결 과정이 없어, 어떤 개발자인지 전혀 전달되지 않습니다.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🗂️</div>
+        <h3>정리 안 된 GitHub·포트폴리오</h3>
+        <p>커밋만 쌓여 있고 README는 비어 있어, 채용담당자가 3초 만에 창을 닫습니다.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🎯</div>
+        <h3>직무 이해 없는 지원</h3>
+        <p>프론트·백엔드·데이터 등 직무별로 강조할 포인트가 다른데, 같은 문서로 다 지원합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Curriculum -->
+<section class="section" id="curriculum" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap center">
+    <span class="eyebrow">CURRICULUM</span>
+    <h2 class="sec-title">전자책 목차 한눈에 보기</h2>
+    <p class="sec-sub">막연한 이론이 아니라, 오늘 바로 문서를 고칠 수 있는 실행 단계로 구성했습니다.</p>
+  </div>
+  <div class="wrap">
+    <div class="toc">
+      <div class="toc-item"><div class="no">01</div><div><h4>개발 채용의 진짜 기준</h4><p>채용담당자·현직자가 서류에서 실제로 확인하는 항목과 탈락 사유 정리.</p></div></div>
+      <div class="toc-item"><div class="no">02</div><div><h4>경험을 합격 문장으로 바꾸는 STAR 공식</h4><p>프로젝트 경험을 상황–과제–행동–결과 구조로 재구성하는 법.</p></div></div>
+      <div class="toc-item"><div class="no">03</div><div><h4>자소서 문항별 작성 템플릿</h4><p>지원동기·협업·문제해결·성장경험 문항별 바로 쓰는 뼈대 제공.</p></div></div>
+      <div class="toc-item"><div class="no">04</div><div><h4>기술 이력서(Resume) 설계</h4><p>기술 스택·경력·프로젝트를 밀도 있게 배치하는 1페이지 구성법.</p></div></div>
+      <div class="toc-item"><div class="no">05</div><div><h4>GitHub·포트폴리오 정리 실전</h4><p>README, 커밋, 프로젝트 문서화로 실력을 '보이게' 만드는 방법.</p></div></div>
+      <div class="toc-item"><div class="no">06</div><div><h4>직무별 강조 포인트</h4><p>프론트·백엔드·데이터·모바일 직무별 어필 포인트 차이 분석.</p></div></div>
+      <div class="toc-item"><div class="no">07</div><div><h4>서류→면접으로 이어지는 스토리</h4><p>문서에 심어둔 키워드로 면접까지 자연스럽게 연결하는 전략.</p></div></div>
+      <div class="toc-item"><div class="no">＋</div><div><h4>부록: 체크리스트 & 예시 모음</h4><p>제출 전 최종 점검 체크리스트와 합격 문장 예시 30선.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sample before/after -->
+<section class="section">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">SAMPLE</span>
+      <h2 class="sec-title">문장 하나가 이렇게 달라집니다</h2>
+    </div>
+    <div class="split">
+      <div>
+        <ul class="ul-check">
+          <li>추상적인 '열정' 대신 <b>구체적 수치와 결과</b>로 신뢰를 주는 법</li>
+          <li>기술 나열이 아닌 <b>문제 해결 서사</b>로 실력을 증명하는 구조</li>
+          <li>같은 경험도 <b>직무에 맞춰 다르게</b> 강조하는 편집 기술</li>
+          <li>읽는 사람이 3초 만에 파악하는 <b>가독성 있는 배치</b></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="before">
+          <span class="tag">❌ BEFORE</span>
+          <div>"팀 프로젝트를 하며 협업의 중요성을 배웠고, 새로운 기술을 배우는 것에 열정이 있습니다."</div>
+        </div>
+        <div class="after">
+          <span class="tag">✅ AFTER</span>
+          <div>"4인 팀 프로젝트에서 API 응답 지연 문제를 맡아, 캐싱 도입으로 평균 응답 속도를 <b>1.8초→0.4초</b>로 개선했습니다. 이 과정에서 병목을 데이터로 찾는 습관을 얻었습니다."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bonus -->
+<section class="section bonus">
+  <div class="wrap center">
+    <span class="eyebrow">BONUS</span>
+    <h2 class="sec-title">구매자 전원 제공 특전</h2>
+  </div>
+  <div class="wrap">
+    <div class="bonus-grid">
+      <div class="bonus-item"><div class="ico">📝</div><h4>자소서 템플릿</h4><p>문항별 워드/노션 템플릿 파일</p></div>
+      <div class="bonus-item"><div class="ico">✅</div><h4>제출 전 체크리스트</h4><p>탈락 요소 30개 점검표</p></div>
+      <div class="bonus-item"><div class="ico">📁</div><h4>포트폴리오 예시</h4><p>README·구성 샘플 모음</p></div>
+      <div class="bonus-item"><div class="ico">🔄</div><h4>평생 무료 업데이트</h4><p>개정판 자동 재발송</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Author -->
+<section class="section">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">AUTHOR</span>
+      <h2 class="sec-title">누가 썼나요?</h2>
+    </div>
+    <div class="author">
+      <div class="avatar">👨‍💻</div>
+      <div>
+        <h3>현직 개발자 & 채용 사이드 경험자</h3>
+        <div class="role">서류 검토 · 멘토링 경험 다수</div>
+        <p>직접 취업을 준비하며 겪은 시행착오와, 이후 지원서를 검토하는 입장에서 본 '합격·탈락의 차이'를 한 권에 정리했습니다. 화려한 스펙보다 <b>경험을 설득력 있게 전달하는 방법</b>에 집중했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap center">
+    <span class="eyebrow">REVIEWS</span>
+    <h2 class="sec-title">먼저 읽은 분들의 후기</h2>
+  </div>
+  <div class="wrap">
+    <div class="quotes">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"프로젝트 경험을 어떻게 써야 할지 막막했는데, STAR 구조 예시 덕분에 자소서를 처음부터 다시 썼어요. 서류 통과율이 눈에 띄게 올랐습니다."</p>
+        <div class="who">— 신입 백엔드 지원자 K님</div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"GitHub README를 그냥 방치했었는데, 정리 가이드대로 바꾸니 면접에서 프로젝트 질문이 훨씬 많이 나왔어요."</p>
+        <div class="who">— 프론트엔드 주니어 L님</div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"직무별 강조 포인트 챕터가 특히 좋았습니다. 같은 경험도 직무에 맞게 바꿔 쓰는 법을 알게 됐어요."</p>
+        <div class="who">— 데이터 직무 전환자 P님</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="section price" id="price">
+  <div class="wrap center">
+    <span class="eyebrow">PRICE</span>
+    <h2 class="sec-title">지금이 가장 저렴합니다</h2>
+    <p class="sec-sub">한 번의 서류 탈락으로 잃는 시간에 비하면, 아주 작은 투자입니다.</p>
+  </div>
+  <div class="wrap">
+    <div class="price-card">
+      <span class="save">🔥 런칭 기념 40% 할인</span>
+      <h3>개발자 자소서·포트폴리오 합격 전자책</h3>
+      <div class="price-tag">
+        <span class="old">33,000</span>
+        <span class="now">19,800</span>
+        <span class="won">원</span>
+      </div>
+      <ul class="price-list">
+        <li>본편 전자책 (PDF, 150+ 페이지)</li>
+        <li>자소서 문항별 템플릿 파일</li>
+        <li>제출 전 체크리스트 & 예시 30선</li>
+        <li>포트폴리오·README 샘플</li>
+        <li>평생 소장 + 무료 업데이트</li>
+      </ul>
+      <a class="btn btn-primary" href="#" onclick="alert('결제 링크를 연결해 주세요 (예: 크몽·탈잉·자체 스토어 등)');return false;">지금 구매하고 다운로드 →</a>
+      <p class="guarantee">🔒 안전 결제 · 구매 즉시 자동 발송</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="wrap center">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="sec-title">자주 묻는 질문</h2>
+  </div>
+  <div class="wrap">
+    <div class="faq">
+      <details open>
+        <summary>완전 신입도 도움이 되나요?<span class="plus">+</span></summary>
+        <p>네. 오히려 경험이 적을수록 있는 경험을 최대한 설득력 있게 쓰는 방법이 중요합니다. 학교 프로젝트·개인 토이 프로젝트를 활용하는 예시도 담겨 있습니다.</p>
+      </details>
+      <details>
+        <summary>어떤 형태로 받게 되나요?<span class="plus">+</span></summary>
+        <p>PDF 전자책과 템플릿 파일 형태로 제공됩니다. 결제 완료 후 다운로드 링크가 자동 발송됩니다.</p>
+      </details>
+      <details>
+        <summary>프론트·백엔드·데이터 다 다룰까요?<span class="plus">+</span></summary>
+        <p>공통 원칙을 먼저 다룬 뒤, 직무별로 강조해야 할 포인트를 별도 챕터로 정리했습니다. 특정 직무만 지원해도 활용할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>환불이 되나요?<span class="plus">+</span></summary>
+        <p>디지털 콘텐츠 특성상 다운로드 후 환불은 제한될 수 있습니다. 자세한 정책은 판매 플랫폼 정책을 따릅니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section">
+  <div class="final">
+    <h2>다음 서류는, 통과하는 문서로.</h2>
+    <p>합격하는 사람은 재능이 아니라 '전달하는 법'을 압니다.</p>
+    <a class="btn btn-primary" href="#price">전자책 시작하기 →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>© 2026 DevDoc 합격노트. All rights reserved.</div>
+    <div class="foot-links">
+      <a href="#curriculum">목차</a>
+      <a href="#price">가격</a>
+      <a href="#">이용약관</a>
+      <a href="#">문의</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky mobile CTA -->
+<div class="mobile-bar">
+  <div class="p"><small>33,000</small>19,800원</div>
+  <a class="btn btn-primary" href="#price">구매하기</a>
+</div>
+
+</body>
+</html>
